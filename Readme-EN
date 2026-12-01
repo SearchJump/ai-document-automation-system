@@ -9,8 +9,7 @@
 
 ## 🎬 Live Demo
 
-[![Watch Demo on YouTube](https://img..jpg)](
-
+[![Watch Demo on YouTube](https://img.youtube.com/vi/-25hLR3L19k/maxresdefault.jpg)](https://youtu.be/-25hLR3L19k)
 > *Click on the image to watch the system working in real-time.*
 
 ---
@@ -92,7 +91,7 @@ code Code
 
 ### Workflow 2 — Weekly Business Intelligence
 
-![Weekly Report Workflow](./Architecture_2.png)
+![Weekly Report Workflow](./Architecture%202.png)
 
 [Schedule Trigger → Monday 8:00 AM]
 ↓
@@ -119,7 +118,7 @@ code Code
 
 ## 🔐 Security Considerations
 
-- Credentials managed via **environment variables** in n8n
+- Credentials selected in the n8n credential store
 - No API keys exposed in the repository
 - Sanitized client data (mock data used in this demo)
 - HTTPS encrypted channels across all integrations
@@ -134,14 +133,13 @@ code Code
 - Telegram Bot via [@BotFather](https://t.me/BotFather)
 - Google Account with Sheets enabled
 
-### Setup
-```bash
-# 1. Import workflow_template.json into n8n
-# 2. Configure credentials in n8n Settings
-# 3. Activate workflows
-# 4. Send the first message to the Telegram bot
+### Import and review
 
-    ⚠️ The workflow_template.json file includes the complete structure with placeholders for credentials. Replace YOUR_API_KEY with actual values before running.
+Import the [intake workflow](workflow_template.json) and the [weekly report](weekly_report_template.json), both inactive. Select Telegram and Sheets credentials and configure a Groq HTTP Header Auth credential named `Authorization` with value `Bearer <token>`. Choose your spreadsheet and report chat inside n8n. Test with synthetic data before activation.
+
+The report counts documents dated in the previous Monday-to-Monday week in Tucumán. It accepts ISO and day/month/year dates, flags unreadable dates across the input, and sends only dates and counts to the model. It does not assume a shared currency.
+
+Run `node --test test_templates.cjs` from the root to check the workflow graph and JSON serialization without provider credentials. The import templates require a separately configured n8n instance for live execution.
 
 🔜 Roadmap
 

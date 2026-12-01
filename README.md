@@ -99,7 +99,7 @@ Cliente envía comprobante
 
 ### Workflow 2 — Inteligencia de Negocio Semanal
 
-![Workflow Reporte Semanal](./Architecture_2.png)
+![Workflow Reporte Semanal](./Architecture%202.png)
 
 ```
 [Schedule Trigger → Lunes 8:00 AM]
@@ -127,7 +127,7 @@ Cliente envía comprobante
 
 ## 🔐 Consideraciones de Seguridad
 
-- Credenciales gestionadas via **environment variables** en n8n
+- Credenciales configuradas y almacenadas en n8n
 - Ninguna API key expuesta en el repositorio
 - Datos de clientes sanitizados (ficticios en este demo)
 - Canal cifrado via HTTPS en todas las integraciones
@@ -142,17 +142,14 @@ Cliente envía comprobante
 - Bot de Telegram via [@BotFather](https://t.me/BotFather)
 - Google Account con Sheets habilitado
 
-### Setup
-```bash
-# 1. Importar workflow_template.json en n8n
-# 2. Configurar credenciales en n8n Settings
-# 3. Activar los workflows
-# 4. Enviar primer mensaje al bot de Telegram
-```
+## Archivos de la demo
 
-> ⚠️ El archivo `workflow_template.json` incluye la estructura completa
-> con placeholders para credenciales. Reemplazar `YOUR_API_KEY` por
-> los valores reales antes de ejecutar.
+[Plantilla de recepción](workflow_template.json) · [Plantilla del informe semanal](weekly_report_template.json) · [English instructions](Readme-EN)
+
+Importá ambas plantillas desactivadas. En n8n, elegí las credenciales de Telegram y Google Sheets; para Groq configurá una credencial HTTP Header Auth con nombre de encabezado `Authorization` y valor `Bearer <token>`. Elegí la hoja y el chat del informe en la instancia. Probá primero con datos ficticios. El informe cuenta comprobantes de la semana anterior según su fecha, de lunes a lunes en Tucumán. Acepta fechas ISO y día/mes/año; señala las filas cuya fecha no reconoce. Envía al modelo solo fechas y conteos. No suma importes de monedas distintas.
+
+Desde la raíz, ejecutá `node --test test_templates.cjs` para revisar conexiones y serialización del texto. Estas pruebas no usan servicios externos.
+
 
 ---
 

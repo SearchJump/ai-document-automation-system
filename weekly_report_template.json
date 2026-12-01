@@ -1,0 +1,177 @@
+{
+  "name": "Informe semanal de comprobantes (ejemplo)",
+  "active": false,
+  "nodes": [
+    {
+      "id": "weekly-schedule",
+      "name": "Cada lunes",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "weeks",
+              "weeksInterval": 1,
+              "triggerAtDay": [
+                1
+              ],
+              "triggerAtHour": 8,
+              "triggerAtMinute": 0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "read",
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_SPREADSHEET_ID",
+          "mode": "list",
+          "cachedResultName": "Documentos Contables",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/YOUR_SPREADSHEET_ID/edit"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/YOUR_SPREADSHEET_ID/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        220,
+        0
+      ],
+      "id": "weekly-read",
+      "name": "Leer comprobantes",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "YOUR_GOOGLE_SHEETS_CREDENTIAL_ID",
+          "name": "Google Sheets OAuth2 API"
+        }
+      },
+      "alwaysOutputData": true
+    },
+    {
+      "id": "weekly-count",
+      "name": "Contar semana anterior",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        440,
+        0
+      ],
+      "parameters": {
+        "jsCode": "const start = $now.setZone(\"America/Argentina/Tucuman\").startOf(\"week\").minus({weeks: 1});\nconst end = start.plus({weeks: 1});\nlet included = 0;\nlet missingDate = 0;\nfor (const {json: row} of $input.all()) {\n  if (!Object.keys(row).length) continue;\n  const value = String(row.Fecha ?? \"\").trim();\n  let date = DateTime.fromFormat(value, \"yyyy-MM-dd\", {zone: start.zoneName});\n  if (!date.isValid) date = DateTime.fromFormat(value, \"d/M/yyyy\", {zone: start.zoneName});\n  if (!date.isValid) {\n    missingDate++;\n    continue;\n  }\n  if (date >= start && date < end) included++;\n}\nreturn [{json: {\n  desde: start.toISODate(), hasta_exclusivo: end.toISODate(),\n  documentos: included, filas_sin_fecha_interpretable: missingDate\n}}];"
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.groq.com/openai/v1/chat/completions",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({\n  model: \"llama-3.1-8b-instant\",\n  messages: [\n    {role: \"system\", content: \"Redacta un informe semanal breve en español solo con las fechas y los conteos proporcionados. El último día del intervalo es exclusivo. No infieras montos ni identidades.\"},\n    {role: \"user\", content: JSON.stringify($json)}\n  ],\n  max_tokens: 250\n}) }}",
+        "options": {},
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth"
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        660,
+        0
+      ],
+      "id": "weekly-report",
+      "name": "Redactar informe",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "YOUR_GROQ_CREDENTIAL_ID",
+          "name": "Groq Authorization header"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "YOUR_REPORT_CHAT_ID",
+        "text": "={{ $json.choices[0].message.content }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        880,
+        0
+      ],
+      "id": "weekly-send",
+      "name": "Enviar informe",
+      "webhookId": "YOUR_WEBHOOK_ID_2",
+      "credentials": {
+        "telegramApi": {
+          "id": "YOUR_TELEGRAM_CREDENTIAL_ID",
+          "name": "Telegram account"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Cada lunes": {
+      "main": [
+        [
+          {
+            "node": "Leer comprobantes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Leer comprobantes": {
+      "main": [
+        [
+          {
+            "node": "Contar semana anterior",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Contar semana anterior": {
+      "main": [
+        [
+          {
+            "node": "Redactar informe",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Redactar informe": {
+      "main": [
+        [
+          {
+            "node": "Enviar informe",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "America/Argentina/Tucuman"
+  }
+}
