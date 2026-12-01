@@ -31,3 +31,20 @@ for (const file of ["workflow_template.json", "weekly_report_template.json"]) {
     if (file === "workflow_template.json") assert.equal(body.messages[1].content, input.message.text);
   });
 }
+
+test("report uses the prior local week and exports aggregate information only", () => {
+  const flow = load("weekly_report_template.json");
+  const source = flow.nodes.find(n => n.name === "Contar semana anterior").parameters.jsCode;
+  const records = ["28/2/2026", "1/3/2026", "2026-03-02", "2026-02-23", "31/02/2026", "No especificado"];
+  const context = {
+    $now: {setZone(zone) {
+      assert.equal(zone, "America/Argentina/Tucuman");
+      return {toISODate: () => "2026-03-02"};
+    }},
+    $input: {all: () => records.map(Fecha => ({json: {Fecha, Cliente: "Ejemplo"}}))}
+  };
+  const observed = vm.runInNewContext("(function() {" + source + "})()", context)[0].json;
+  assert.deepEqual(JSON.parse(JSON.stringify(observed)), {
+    desde: "2026-02-23", hasta_exclusivo: "2026-03-02", documentos: 3, filas_sin_fecha_interpretable: 2
+  });
+});
