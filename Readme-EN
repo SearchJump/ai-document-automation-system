@@ -1,5 +1,5 @@
 # 🤖 AI Document Automation System
-### Real-World Case · San Miguel de Tucumán, Argentina
+### Accounting document workflows · San Miguel de Tucumán, Argentina
 
 ![Status](https://img.shields.io/badge/Status-Production%20Ready-brightgreen)
 ![Stack](https://img.shields.io/badge/Stack-n8n%20%7C%20Groq%20%7C%20LLaMA%203.1-blue)
@@ -7,7 +7,7 @@
 
 ---
 
-## 🎬 Live Demo
+## Workflow walkthrough
 
 [![Watch Demo on YouTube](https://img.youtube.com/vi/-25hLR3L19k/maxresdefault.jpg)](https://youtu.be/-25hLR3L19k)
 > *Click on the image to watch the system working in real-time.*
@@ -153,21 +153,9 @@ Run `node --test test_templates.cjs` from the root to check the workflow graph a
 
     Amount anomaly alerts
 
-💼 About This Project
+## System scope
 
-This system was designed as a practical demonstration of competencies in:
-
-    Digital solution design focused on local real-world problems
-
-    Platform integration via REST APIs and webhooks
-
-    AI-assisted workflows using state-of-the-art language models
-
-    Prompt engineering for structured extraction from unstructured data
-
-    Automated Business Intelligence derived from operational data
-
-    Developed as part of an Automation & AI portfolio, focused on the digital transformation of SMEs in Northwest Argentina (NOA).
+The intake workflow extracts fields from documents received through Telegram and records the results in Google Sheets. A separate scheduled workflow prepares the weekly report from document dates and counts.
 
 📬 Contact
 
