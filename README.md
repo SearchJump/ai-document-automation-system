@@ -1,5 +1,5 @@
 # 🤖 Sistema de Automatización Documental con IA
-### Caso Real · San Miguel de Tucumán, Argentina
+### Automatización para estudios contables · San Miguel de Tucumán, Argentina
 
 ![Status](https://img.shields.io/badge/Status-Production%20Ready-brightgreen)
 ![Stack](https://img.shields.io/badge/Stack-n8n%20%7C%20Groq%20%7C%20LLaMA%203.1-blue)
@@ -7,7 +7,7 @@
 
 ---
 
-## 🎬 Demo en Vivo
+## Recorrido del flujo en video
 
 [![Ver Demo en YouTube](https://img.youtube.com/vi/-25hLR3L19k/maxresdefault.jpg)](https://youtu.be/-25hLR3L19k)
 
@@ -142,7 +142,7 @@ Cliente envía comprobante
 - Bot de Telegram via [@BotFather](https://t.me/BotFather)
 - Google Account con Sheets habilitado
 
-## Archivos de la demo
+## Archivos del flujo
 
 [Plantilla de recepción](workflow_template.json) · [Plantilla del informe semanal](weekly_report_template.json) · [English instructions](Readme-EN)
 
@@ -163,18 +163,9 @@ Desde la raíz, ejecutá `node --test test_templates.cjs` para revisar conexione
 
 ---
 
-## 💼 Sobre este proyecto
+## Alcance del sistema
 
-Este sistema fue diseñado como demostración práctica de competencias en:
-
-- **Diseño de soluciones digitales** con enfoque en problemas reales locales
-- **Integración de plataformas** via APIs REST y webhooks
-- **AI-assisted workflows** con modelos de lenguaje de última generación
-- **Prompt engineering** para extracción estructurada de datos no estructurados
-- **Business Intelligence** automatizada a partir de datos operativos
-
-> *Desarrollado como parte de un portfolio de Automatización & IA,
-> enfocado en la transformación digital de pymes en el NOA argentino.*
+El flujo de recepción extrae datos de los comprobantes enviados por Telegram y registra el resultado en Google Sheets. Un segundo flujo prepara el informe semanal a partir de las fechas y los conteos registrados.
 
 ---
 
@@ -185,6 +176,3 @@ Este sistema fue diseñado como demostración práctica de competencias en:
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Conectar-blue)](https://linkedin.com/in/nmedina777)
 [![Email](https://img.shields.io/badge/Email-Contacto-red)](mailto:nikcyberintel@email.com)
 
----
-
-*Sistema 100% operativo · Stack gratuito · Listo para escalar*
